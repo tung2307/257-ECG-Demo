@@ -89,8 +89,9 @@ The deployed CTRhythm checkpoint uses Fold 1 validation results.
 │   ├── CMPE_257.ipynb          # Data exploration and preprocessing
 │   └── CMPE_257_Model.ipynb    # Preprocessing + model training and evaluation (run this one)
 ├── data/
+│   ├── training2017.zip        # PhysioNet/CinC 2017 training set (unzip it, see Step 2)
 │   └── raw/
-│       └── training2017/       # PhysioNet/CinC 2017 training set (see Step 2 below)
+│       └── training2017/       # Created when you unzip the dataset
 ├── outputs/                    # Created by the notebooks (not committed)
 ├── configs/                    # Experiment settings
 ├── docs/                       # Research documentation
@@ -121,7 +122,7 @@ The notebook `data_preprocessing/CMPE_257.ipynb` contains only the data explorat
 
 ### Requirements
 
-- Python 3.12 (the notebook was last run with Python 3.12 and scikit-learn 1.8.0)
+- Python 3.13 (the notebook was last run with Python 3.13 and scikit-learn 1.7.2)
 - Free disk space for the PhysioNet ZIP file, plus about 0.5 GB for the files the notebook creates
 - A GPU is optional. The notebook uses CUDA or Apple Silicon (MPS) if available, and otherwise the CPU. Training on a CPU is much slower.
 
@@ -136,9 +137,21 @@ cd 257-ECG-Demo
 
 The project uses the **PhysioNet/Computing in Cardiology Challenge 2017** training set (8,528 single-lead ECG recordings).
 
-If the folder `data/raw/training2017/` is already in your copy of the repository, skip to Step 3.
+The dataset is included in this repository as `data/training2017.zip`. Unzip it into `data/raw/`.
 
-Otherwise:
+macOS / Linux:
+
+```bash
+unzip data/training2017.zip -d data/raw/
+```
+
+Windows (PowerShell):
+
+```powershell
+Expand-Archive data\training2017.zip -DestinationPath data\raw
+```
+
+You can also download the dataset from PhysioNet instead:
 
 1. Open https://physionet.org/content/challenge-2017/1.0.0/
 2. Click **Download the ZIP file** and unzip it.
