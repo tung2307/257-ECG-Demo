@@ -30,3 +30,4 @@ results/predictions.csv
 .DS_Store
 .vscode/
 .idea/
+outputs/
